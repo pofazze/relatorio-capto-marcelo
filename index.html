@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relatório Executivo — Processo Seletivo CAPTO | Diagnóstico e Pivot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',-apple-system,sans-serif;
+    background:#030303;
+    color:#E8E8E8;
+    line-height:1.6;
+    font-weight:400;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .container{max-width:1180px;margin:0 auto;padding:0 32px}
+  .display{font-family:'Bebas Neue',sans-serif;letter-spacing:.02em;line-height:.95}
+  .mono{font-family:'JetBrains Mono',monospace}
+  .serif{font-family:'EB Garamond',serif}
+
+  /* ===== HERO ===== */
+  .hero{
+    min-height:100vh;
+    background:radial-gradient(ellipse at top right, rgba(239,79,0,.18) 0%, transparent 55%),
+               radial-gradient(ellipse at bottom left, rgba(239,79,0,.08) 0%, transparent 50%),
+               #030303;
+    display:flex;
+    align-items:center;
+    position:relative;
+    border-bottom:1px solid rgba(239,79,0,.15);
+    padding:80px 0;
+  }
+  .hero::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background-image:
+      linear-gradient(rgba(239,79,0,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(239,79,0,.04) 1px, transparent 1px);
+    background-size:80px 80px;
+    pointer-events:none;
+  }
+  .hero-content{position:relative;z-index:2;width:100%}
+  .hero-meta{
+    display:flex;
+    gap:24px;
+    align-items:center;
+    margin-bottom:48px;
+    flex-wrap:wrap;
+  }
+  .badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 16px;
+    border:1px solid rgba(239,79,0,.4);
+    background:rgba(239,79,0,.08);
+    color:#EF4F00;
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    font-weight:600;
+  }
+  .badge .dot{width:6px;height:6px;background:#EF4F00;border-radius:50%;animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+  .meta-line{
+    color:#666;
+    font-size:12px;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    font-weight:500;
+  }
+  h1.hero-title{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(56px,9vw,128px);
+    line-height:.9;
+    letter-spacing:.005em;
+    margin-bottom:32px;
+    color:#fff;
+  }
+  h1.hero-title .accent{color:#EF4F00;display:block}
+  .hero-deck{
+    font-size:clamp(18px,2vw,22px);
+    color:#A8A8A8;
+    max-width:780px;
+    line-height:1.5;
+    margin-bottom:64px;
+    font-weight:300;
+  }
+  .hero-deck strong{color:#fff;font-weight:500}
+  .hero-summary{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:0;
+    border-top:1px solid rgba(255,255,255,.1);
+    border-bottom:1px solid rgba(255,255,255,.1);
+  }
+  .hero-summary > div{
+    padding:28px 24px;
+    border-right:1px solid rgba(255,255,255,.08);
+  }
+  .hero-summary > div:last-child{border-right:none}
+  .hero-summary .label{
+    font-size:10px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:#666;
+    margin-bottom:8px;
+    font-weight:600;
+  }
+  .hero-summary .value{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:42px;
+    color:#fff;
+    line-height:1;
+  }
+  .hero-summary .value.orange{color:#EF4F00}
+  .hero-summary .sub{
+    font-size:11px;
+    color:#888;
+    margin-top:6px;
+    font-family:'JetBrains Mono',monospace;
+  }
+  .hero-recipient{
+    margin-top:80px;
+    padding-top:32px;
+    border-top:1px solid rgba(255,255,255,.06);
+    display:flex;
+    gap:64px;
+    flex-wrap:wrap;
+  }
+  .hero-recipient > div{}
+  .hero-recipient .key{
+    font-size:10px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:#555;
+    margin-bottom:6px;
+    font-weight:600;
+  }
+  .hero-recipient .val{color:#E8E8E8;font-size:15px;font-weight:500}
+
+  /* ===== SECTIONS ===== */
+  section{padding:100px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+  .section-num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:#EF4F00;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    margin-bottom:16px;
+    font-weight:700;
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  .section-num::before{
+    content:'';
+    width:24px;
+    height:1px;
+    background:#EF4F00;
+  }
+  h2.section-title{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(40px,5vw,72px);
+    color:#fff;
+    margin-bottom:24px;
+    line-height:.95;
+  }
+  .section-deck{
+    font-size:18px;
+    color:#A8A8A8;
+    max-width:720px;
+    margin-bottom:64px;
+    line-height:1.6;
+    font-weight:300;
+  }
+  .section-deck strong{color:#fff;font-weight:500}
+
+  /* ===== TIMELINE ===== */
+  .timeline{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:0;
+    position:relative;
+    margin-bottom:48px;
+  }
+  .timeline::before{
+    content:'';
+    position:absolute;
+    top:24px;
+    left:0;
+    right:0;
+    height:1px;
+    background:linear-gradient(90deg, transparent, rgba(239,79,0,.4), rgba(239,79,0,.4), transparent);
+  }
+  .timeline-item{
+    text-align:center;
+    position:relative;
+    padding:0 12px;
+  }
+  .timeline-item .marker{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    border:2px solid #EF4F00;
+    background:#030303;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 16px;
+    font-family:'Bebas Neue',sans-serif;
+    color:#EF4F00;
+    font-size:20px;
+    position:relative;
+    z-index:2;
+  }
+  .timeline-item .date{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:32px;
+    color:#fff;
+    line-height:1;
+    margin-bottom:4px;
+  }
+  .timeline-item .day{
+    font-size:10px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:#666;
+    margin-bottom:12px;
+  }
+  .timeline-item .desc{
+    font-size:13px;
+    color:#999;
+    line-height:1.5;
+  }
+
+  /* ===== FUNNEL ===== */
+  .funnel-section{
+    display:grid;
+    grid-template-columns:1.5fr 1fr;
+    gap:64px;
+    align-items:start;
+  }
+  .funnel-row{
+    display:grid;
+    grid-template-columns:24px 1fr 90px 80px;
+    align-items:center;
+    gap:16px;
+    padding:14px 0;
+    border-bottom:1px solid rgba(255,255,255,.05);
+    transition:background .2s;
+  }
+  .funnel-row:hover{background:rgba(239,79,0,.03)}
+  .funnel-row .step{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    color:#666;
+    font-weight:600;
+  }
+  .funnel-row .name{
+    font-size:14px;
+    color:#E8E8E8;
+    font-weight:500;
+  }
+  .funnel-row .value{
+    font-family:'JetBrains Mono',monospace;
+    font-size:15px;
+    color:#fff;
+    text-align:right;
+    font-weight:600;
+  }
+  .funnel-row .conv{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;
+    color:#666;
+    text-align:right;
+  }
+  .funnel-row.gargalo{background:rgba(239,79,0,.05)}
+  .funnel-row.gargalo .name{color:#EF4F00;font-weight:600}
+  .funnel-row.gargalo .conv{color:#EF4F00;font-weight:700}
+  .funnel-row.final{background:rgba(239,79,0,.08);border:1px solid rgba(239,79,0,.3);padding:18px 12px;margin-top:8px}
+  .funnel-row.final .name{color:#EF4F00;font-weight:700}
+  .funnel-row.final .value{color:#EF4F00;font-size:18px}
+
+  .funnel-insight{
+    background:#0E0E0E;
+    border:1px solid rgba(255,255,255,.08);
+    padding:32px;
+  }
+  .funnel-insight h4{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:24px;
+    color:#EF4F00;
+    margin-bottom:16px;
+    letter-spacing:.02em;
+  }
+  .funnel-insight p{
+    font-size:14px;
+    color:#B8B8B8;
+    line-height:1.7;
+    margin-bottom:12px;
+  }
+  .funnel-insight .quote{
+    border-left:2px solid #EF4F00;
+    padding-left:16px;
+    margin-top:24px;
+    font-family:'EB Garamond',serif;
+    font-style:italic;
+    color:#E8E8E8;
+    font-size:17px;
+    line-height:1.5;
+  }
+
+  /* ===== CHANNEL COMPARISON ===== */
+  .channels{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:32px;
+    margin-bottom:48px;
+  }
+  .channel-card{
+    background:#0E0E0E;
+    border:1px solid rgba(255,255,255,.08);
+    padding:40px;
+    position:relative;
+  }
+  .channel-card.winner{
+    border-color:rgba(239,79,0,.4);
+    background:linear-gradient(135deg, rgba(239,79,0,.08), #0E0E0E);
+  }
+  .channel-card .tag{
+    position:absolute;
+    top:24px;
+    right:24px;
+    font-size:10px;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:#666;
+    font-weight:600;
+  }
+  .channel-card.winner .tag{color:#EF4F00}
+  .channel-card h3{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:48px;
+    color:#fff;
+    line-height:1;
+    margin-bottom:32px;
+  }
+  .channel-stat{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    padding:14px 0;
+    border-bottom:1px solid rgba(255,255,255,.05);
+  }
+  .channel-stat:last-child{border-bottom:none}
+  .channel-stat .k{font-size:12px;color:#888;letter-spacing:.05em;text-transform:uppercase}
+  .channel-stat .v{font-family:'JetBrains Mono',monospace;font-size:18px;color:#fff;font-weight:600}
+  .channel-stat .v.hi{color:#EF4F00;font-size:28px;font-family:'Bebas Neue',sans-serif}
+
+  .channel-verdict{
+    background:#0A0A0A;
+    border-left:3px solid #EF4F00;
+    padding:24px 32px;
+    font-size:15px;
+    line-height:1.7;
+    color:#D8D8D8;
+  }
+  .channel-verdict strong{color:#fff;font-weight:600}
+
+  /* ===== MARKET TABLE ===== */
+  .market-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:48px;
+    align-items:start;
+    margin-bottom:48px;
+  }
+  .market-card{
+    background:#0E0E0E;
+    border:1px solid rgba(255,255,255,.08);
+    padding:36px;
+  }
+  .market-card h4{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:22px;
+    color:#EF4F00;
+    margin-bottom:24px;
+    letter-spacing:.02em;
+  }
+  .market-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    padding:12px 0;
+    border-bottom:1px solid rgba(255,255,255,.05);
+  }
+  .market-row .k{color:#999;font-size:13px}
+  .market-row .v{font-family:'JetBrains Mono',monospace;color:#fff;font-size:15px;font-weight:600}
+
+  .gap-callout{
+    background:linear-gradient(135deg, rgba(239,79,0,.12), rgba(239,79,0,.02));
+    border:1px solid rgba(239,79,0,.3);
+    padding:32px 40px;
+    margin-top:8px;
+  }
+  .gap-callout .kicker{
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:#EF4F00;
+    margin-bottom:12px;
+    font-weight:700;
+  }
+  .gap-callout .gap-line{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-bottom:8px;
+  }
+  .gap-callout .gap-line span{font-family:'Bebas Neue',sans-serif;font-size:42px;color:#fff;line-height:1}
+  .gap-callout .gap-line .vs{font-size:14px;color:#666;letter-spacing:.1em;text-transform:uppercase}
+  .gap-callout .gap-line .delta{color:#EF4F00}
+  .gap-callout p{color:#B8B8B8;font-size:14px;line-height:1.6;margin-top:12px}
+
+  /* ===== FACTORS ===== */
+  .factor{
+    display:grid;
+    grid-template-columns:80px 1fr;
+    gap:32px;
+    padding:48px 0;
+    border-bottom:1px solid rgba(255,255,255,.06);
+  }
+  .factor:last-child{border-bottom:none}
+  .factor-num{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:96px;
+    color:#EF4F00;
+    line-height:.85;
+    opacity:.7;
+  }
+  .factor h3{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:32px;
+    color:#fff;
+    margin-bottom:16px;
+    letter-spacing:.01em;
+    line-height:1.05;
+  }
+  .factor p{
+    font-size:15px;
+    color:#B8B8B8;
+    line-height:1.7;
+    margin-bottom:16px;
+  }
+  .factor p:last-child{margin-bottom:0}
+  .factor strong{color:#fff;font-weight:600}
+  .factor .data-strip{
+    display:flex;
+    gap:32px;
+    margin-top:20px;
+    flex-wrap:wrap;
+    padding-top:20px;
+    border-top:1px dashed rgba(239,79,0,.2);
+  }
+  .factor .data-strip > div{}
+  .factor .data-strip .ds-k{font-size:10px;color:#666;letter-spacing:.18em;text-transform:uppercase;margin-bottom:4px;font-weight:600}
+  .factor .data-strip .ds-v{font-family:'JetBrains Mono',monospace;color:#EF4F00;font-size:16px;font-weight:700}
+
+  /* ===== HERITAGE ===== */
+  .heritage{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:24px;
+  }
+  .heritage-card{
+    background:#0E0E0E;
+    border:1px solid rgba(255,255,255,.08);
+    padding:32px;
+    border-left:3px solid #EF4F00;
+  }
+  .heritage-card h4{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:24px;
+    color:#fff;
+    margin-bottom:12px;
+    letter-spacing:.01em;
+  }
+  .heritage-card p{
+    font-size:14px;
+    color:#A8A8A8;
+    line-height:1.6;
+  }
+
+  /* ===== RECOMMENDATION ===== */
+  .reco-hero{
+    background:linear-gradient(135deg, rgba(239,79,0,.1), rgba(239,79,0,.02));
+    border:1px solid rgba(239,79,0,.25);
+    padding:64px;
+    margin-bottom:48px;
+  }
+  .reco-hero .kicker{
+    font-size:11px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:#EF4F00;
+    margin-bottom:16px;
+    font-weight:700;
+  }
+  .reco-hero h3{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:64px;
+    color:#fff;
+    line-height:.95;
+    margin-bottom:24px;
+  }
+  .reco-hero h3 .orange{color:#EF4F00}
+  .reco-hero p.deck{
+    font-size:18px;
+    color:#C8C8C8;
+    line-height:1.6;
+    max-width:780px;
+    font-weight:300;
+  }
+  .reco-hero p.deck strong{color:#fff;font-weight:500}
+
+  .reco-math{
+    background:#0A0A0A;
+    border:1px solid rgba(255,255,255,.08);
+    padding:48px;
+    margin-bottom:32px;
+  }
+  .reco-math h4{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:22px;
+    color:#EF4F00;
+    margin-bottom:32px;
+    letter-spacing:.02em;
+  }
+  .math-row{
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    align-items:center;
+    gap:24px;
+    padding:14px 0;
+    border-bottom:1px solid rgba(255,255,255,.05);
+    font-family:'JetBrains Mono',monospace;
+  }
+  .math-row .formula{color:#888;font-size:14px}
+  .math-row .formula strong{color:#fff;font-weight:600}
+  .math-row .result{color:#fff;font-size:18px;font-weight:700;text-align:right}
+  .math-row.total{border-top:2px solid #EF4F00;border-bottom:none;padding-top:24px;margin-top:12px}
+  .math-row.total .formula{color:#fff;font-weight:600}
+  .math-row.total .result{font-family:'Bebas Neue',sans-serif;font-size:48px;color:#EF4F00;line-height:1}
+
+  .reco-pillars{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+    margin-bottom:32px;
+  }
+  .pillar{
+    background:#0E0E0E;
+    border:1px solid rgba(255,255,255,.08);
+    padding:32px;
+  }
+  .pillar .icon{
+    font-family:'JetBrains Mono',monospace;
+    color:#EF4F00;
+    font-size:12px;
+    margin-bottom:16px;
+    letter-spacing:.2em;
+    font-weight:700;
+  }
+  .pillar h5{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:24px;
+    color:#fff;
+    margin-bottom:12px;
+    line-height:1.1;
+  }
+  .pillar p{
+    font-size:13px;
+    color:#A8A8A8;
+    line-height:1.6;
+  }
+
+  /* ===== CLOSING ===== */
+  .closing{
+    text-align:center;
+    padding:120px 0;
+    background:radial-gradient(ellipse at center, rgba(239,79,0,.08) 0%, transparent 60%);
+  }
+  .closing .marker{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    letter-spacing:.25em;
+    color:#EF4F00;
+    text-transform:uppercase;
+    margin-bottom:32px;
+    font-weight:700;
+  }
+  .closing .statement{
+    font-family:'EB Garamond',serif;
+    font-size:clamp(28px,4vw,42px);
+    color:#fff;
+    line-height:1.3;
+    max-width:880px;
+    margin:0 auto 48px;
+    font-weight:400;
+    font-style:italic;
+  }
+  .closing .statement em{color:#EF4F00;font-style:italic}
+  .closing .signoff{
+    border-top:1px solid rgba(255,255,255,.1);
+    padding-top:32px;
+    max-width:600px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:32px;
+    text-align:left;
+  }
+  .closing .signoff .k{font-size:10px;color:#666;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px;font-weight:600}
+  .closing .signoff .v{color:#E8E8E8;font-size:14px}
+
+  /* ===== FOOTER ===== */
+  footer{
+    background:#000;
+    padding:48px 0;
+    border-top:1px solid rgba(255,255,255,.06);
+    text-align:center;
+  }
+  footer p{
+    font-size:11px;
+    color:#555;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    font-family:'JetBrains Mono',monospace;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width:900px){
+    .container{padding:0 20px}
+    section{padding:64px 0}
+    .hero-summary{grid-template-columns:repeat(2,1fr)}
+    .hero-summary > div:nth-child(2){border-right:none}
+    .timeline{grid-template-columns:1fr;gap:32px}
+    .timeline::before{display:none}
+    .funnel-section,.market-grid,.channels,.reco-pillars,.heritage{grid-template-columns:1fr}
+    .factor{grid-template-columns:1fr;gap:16px}
+    .factor-num{font-size:64px}
+    .reco-hero{padding:32px}
+    .reco-math{padding:24px}
+    .math-row{grid-template-columns:1fr;gap:8px}
+    .math-row .result{text-align:left}
+    .math-row.total .result{font-size:36px}
+    .closing .signoff{grid-template-columns:1fr;gap:16px;text-align:center}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<header class="hero">
+  <div class="container hero-content">
+    <div class="hero-meta">
+      <span class="badge"><span class="dot"></span>RELATÓRIO EXECUTIVO</span>
+      <span class="meta-line">Capital Concreto · CAPTO</span>
+      <span class="meta-line">14 a 26 / Maio / 2026</span>
+    </div>
+
+    <h1 class="hero-title">
+      Processo Seletivo<br>
+      <span class="accent">Diagnóstico &amp; Pivot</span>
+    </h1>
+
+    <p class="hero-deck">
+      Análise das <strong>4 tentativas de recrutamento</strong> da Célula Comercial CAPTO realizadas em maio.
+      Diagnóstico dos fatores que impediram a escala, leitura do que <strong>fica validado</strong>
+      e recomendação de modelo enxuto para a continuidade da operação.
+    </p>
+
+    <div class="hero-summary">
+      <div>
+        <div class="label">Tentativas</div>
+        <div class="value">04</div>
+        <div class="sub">14 · 15 · 19 · 26 mai</div>
+      </div>
+      <div>
+        <div class="label">Investimento</div>
+        <div class="value">R$ 9.490</div>
+        <div class="sub">Indeed + Tráfego</div>
+      </div>
+      <div>
+        <div class="label">Contratados Ativos</div>
+        <div class="value orange">01</div>
+        <div class="sub">Por indicação interna</div>
+      </div>
+      <div>
+        <div class="label">Veredito</div>
+        <div class="value">Pivot</div>
+        <div class="sub">Modelo enxuto · 10 vendedores</div>
+      </div>
+    </div>
+
+    <div class="hero-recipient">
+      <div>
+        <div class="key">Para</div>
+        <div class="val">Marcelo Sampaio Menezes · CEO</div>
+      </div>
+      <div>
+        <div class="key">De</div>
+        <div class="val">Patrick Suyti · Consultoria de Growth</div>
+      </div>
+      <div>
+        <div class="key">Status</div>
+        <div class="val">Encerramento da fase de escala original</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 01 · CONTEXTO ===== -->
+<section>
+  <div class="container">
+    <div class="section-num">01 · Contexto</div>
+    <h2 class="section-title">Quatro tentativas<br>em treze dias</h2>
+    <p class="section-deck">
+      A operação rodou <strong>4 ciclos de recrutamento consecutivos</strong> entre 14 e 26 de maio,
+      combinando captação via Indeed e tráfego pago. O objetivo era contratar a primeira célula de
+      <strong>20 closers + 2 supervisores</strong> para iniciar a operação CAPTO em Alphaville.
+      Ao final do período, <strong>3 contratos foram assinados, 2 desistiram</strong> e
+      <strong>1 vendedor segue ativo</strong> — proveniente de indicação interna, não dos canais pagos.
+    </p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="marker">01</div>
+        <div class="date">14/05</div>
+        <div class="day">Quinta-feira</div>
+        <div class="desc">D-Day presencial. Auditório Alphaville. Primeira leva.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="marker">02</div>
+        <div class="date">15/05</div>
+        <div class="day">Sexta-feira</div>
+        <div class="desc">Segunda dinâmica presencial, novo lote.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="marker">03</div>
+        <div class="date">19/05</div>
+        <div class="day">Segunda-feira</div>
+        <div class="desc">Terceira tentativa, ajuste de público.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="marker">04</div>
+        <div class="date">26/05</div>
+        <div class="day">Segunda-feira</div>
+        <div class="desc">Última tentativa antes do diagnóstico.</div>
+      </div>
+    </div>
+
+    <div class="channel-verdict">
+      <strong>Leitura honesta do momento:</strong>
+      tocamos um MVP dentro de outro MVP. Enquanto testávamos o produto CAPTO no mercado,
+      também testávamos o modelo de recrutamento massivo. O produto se validou, o modelo de aquisição de
+      vendedores não — e o relatório a seguir explica em dados por que.
+    </div>
+  </div>
+</section>
+
+<!-- ===== 02 · FUNIL ===== -->
+<section>
+  <div class="container">
+    <div class="section-num">02 · Funil Consolidado</div>
+    <h2 class="section-title">60.661 visualizações.<br>1 vendedor ativo.</h2>
+    <p class="section-deck">
+      O funil teve volume de topo expressivo mas <strong>aderência baixíssima desde o primeiro estágio</strong>
+      (0,66% de conversão de visualização para cadastro). Os gargalos críticos aparecem nas etapas
+      de presença presencial e, principalmente, no <strong>filtro jurídico (Análise CNPJ — 44,44%)</strong>.
+    </p>
+
+    <div class="funnel-section">
+      <div>
+        <div class="funnel-row">
+          <div class="step">01</div><div class="name">Visualizaram a vaga</div>
+          <div class="value">60.661</div><div class="conv">—</div>
+        </div>
+        <div class="funnel-row gargalo">
+          <div class="step">02</div><div class="name">Cadastrados</div>
+          <div class="value">401</div><div class="conv">0,66%</div>
+        </div>
+        <div class="funnel-row">
+          <div class="step">03</div><div class="name">Confirmaram presença</div>
+          <div class="value">144</div><div class="conv">35,91%</div>
+        </div>
+        <div class="funnel-row">
+          <div class="step">04</div><div class="name">Participaram da live</div>
+          <div class="value">33</div><div class="conv">22,92%</div>
+        </div>
+        <div class="funnel-row">
+          <div class="step">05</div><div class="name">Participaram do presencial</div>
+          <div class="value">20</div><div class="conv">60,61%</div>
+        </div>
+        <div class="funnel-row">
+          <div class="step">06</div><div class="name">Demonstraram interesse</div>
+          <div class="value">14</div><div class="conv">70,00%</div>
+        </div>
+        <div class="funnel-row">
+          <div class="step">07</div><div class="name">Aprovados comercial</div>
+          <div class="value">10</div><div class="conv">71,43%</div>
+        </div>
+        <div class="funnel-row">
+          <div class="step">08</div><div class="name">Análise CPF</div>
+          <div class="value">9</div><div class="conv">90,00%</div>
+        </div>
+        <div class="funnel-row gargalo">
+          <div class="step">09</div><div class="name">Análise CNPJ</div>
+          <div class="value">4</div><div class="conv">44,44%</div>
+        </div>
+        <div class="funnel-row">
+          <div class="step">10</div><div class="name">Contratos assinados</div>
+          <div class="value">3</div><div class="conv">75,00%</div>
+        </div>
+        <div class="funnel-row gargalo">
+          <div class="step">11</div><div class="name">Desistiram pós-início</div>
+          <div class="value">2</div><div class="conv">66,67%</div>
+        </div>
+        <div class="funnel-row final">
+          <div class="step">→</div><div class="name">Ativo ao final do período</div>
+          <div class="value">1</div><div class="conv">—</div>
+        </div>
+      </div>
+
+      <div class="funnel-insight">
+        <h4>O gargalo invisível</h4>
+        <p>
+          A etapa <strong>Análise CNPJ converte apenas 44,44%</strong> — quase metade dos candidatos
+          comercialmente aprovados some por barreira jurídica/burocrática. Não foi falta de interesse,
+          foi <strong>impossibilidade prática</strong> de cumprir o pré-requisito de PJ regularizado.
+        </p>
+        <p>
+          Mais de <strong>10 candidatos interessados</strong> não entraram por CNPJ travado, restrições
+          ou inviabilidade de regularização rápida. Outros esfriaram diante da própria burocracia
+          contratual antes da assinatura.
+        </p>
+        <div class="quote">
+          O único contratado ativo é uma exceção: jovem, sem família,
+          chegou por indicação interna. O modelo só funcionou no perfil de exceção — não no que o pool entregou.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 03 · CANAL ===== -->
+<section>
+  <div class="container">
+    <div class="section-num">03 · Análise por Canal</div>
+    <h2 class="section-title">Indeed entregou.<br>Tráfego pago, não.</h2>
+    <p class="section-deck">
+      A comparação direta entre canais foi a leitura mais clara da operação. Para o perfil-alvo de
+      vendedor comercial, <strong>plataformas de currículo (Indeed, LinkedIn) são desproporcionalmente
+      mais eficientes</strong> do que tráfego pago em redes sociais.
+    </p>
+
+    <div class="channels">
+      <div class="channel-card">
+        <div class="tag">Canal 01</div>
+        <h3>Tráfego Pago</h3>
+        <div class="channel-stat"><div class="k">Investido</div><div class="v">R$ 8.000</div></div>
+        <div class="channel-stat"><div class="k">Visualizações</div><div class="v">60.000</div></div>
+        <div class="channel-stat"><div class="k">Cadastros</div><div class="v">215</div></div>
+        <div class="channel-stat"><div class="k">Conversão</div><div class="v hi" style="color:#888">0,36%</div></div>
+      </div>
+
+      <div class="channel-card winner">
+        <div class="tag">Canal 02 · Vencedor</div>
+        <h3>Indeed</h3>
+        <div class="channel-stat"><div class="k">Investido</div><div class="v">R$ 1.490</div></div>
+        <div class="channel-stat"><div class="k">Visualizações</div><div class="v">661</div></div>
+        <div class="channel-stat"><div class="k">Cadastros</div><div class="v">186</div></div>
+        <div class="channel-stat"><div class="k">Conversão</div><div class="v hi">28,14%</div></div>
+      </div>
+    </div>
+
+    <div class="channel-verdict">
+      <strong>Recomendação para o próximo modelo:</strong>
+      eliminar tráfego pago da estratégia de recrutamento. <strong>Indeed, LinkedIn e indicação interna</strong>
+      passam a ser os canais primários — eles entregam o perfil certo com fração do custo.
+      Sem a necessidade de volume massivo (10 vendedores vs 22 originalmente),
+      o investimento em tráfego pago perde a justificativa estratégica.
+    </div>
+  </div>
+</section>
+
+<!-- ===== 04 · MERCADO ===== -->
+<section>
+  <div class="container">
+    <div class="section-num">04 · Comparativo de Mercado</div>
+    <h2 class="section-title">O gap salarial<br>contra a região.</h2>
+    <p class="section-deck">
+      Análise de <strong>8 vagas concorrentes</strong> publicadas em Alphaville e Região Oeste de SP
+      para o cargo de Consultor/Executivo de Vendas mostra um descompasso direto entre a oferta da
+      Capital Concreto e a média de mercado regional.
+    </p>
+
+    <div class="market-grid">
+      <div class="market-card">
+        <h4>Mercado regional</h4>
+        <div class="market-row"><div class="k">Média salarial</div><div class="v">R$ 3.228</div></div>
+        <div class="market-row"><div class="k">Faixa</div><div class="v">R$ 2,3k – 4,0k</div></div>
+        <div class="market-row"><div class="k">Modalidade PJ</div><div class="v">62,5%</div></div>
+        <div class="market-row"><div class="k">Modalidade CLT</div><div class="v">37,5%</div></div>
+        <div class="market-row"><div class="k">Formato dominante</div><div class="v">Presencial</div></div>
+        <div class="market-row"><div class="k">Vagas analisadas</div><div class="v">08</div></div>
+      </div>
+
+      <div class="market-card">
+        <h4>Oferta CAPTO original</h4>
+        <div class="market-row"><div class="k">Fixo garantido</div><div class="v">R$ 2.500</div></div>
+        <div class="market-row"><div class="k">Duração garantia</div><div class="v">2 meses</div></div>
+        <div class="market-row"><div class="k">Comissão</div><div class="v">3% em 15 meses</div></div>
+        <div class="market-row"><div class="k">Modalidade</div><div class="v">PJ</div></div>
+        <div class="market-row"><div class="k">Formato</div><div class="v">Presencial</div></div>
+        <div class="market-row"><div class="k">Base de venda</div><div class="v">Própria</div></div>
+      </div>
+    </div>
+
+    <div class="gap-callout">
+      <div class="kicker">O gap que afasta candidatos</div>
+      <div class="gap-line">
+        <span>R$ 3.228</span>
+        <span class="vs">vs</span>
+        <span class="delta">R$ 2.500</span>
+        <span class="vs">·  −22,5% abaixo da média regional</span>
+      </div>
+      <p>
+        A oferta da Capital ficou <strong>abaixo da menor faixa do mercado</strong> (R$ 2.300),
+        em uma região onde o vendedor PJ presencial já tem alternativas mais seguras.
+        Para um candidato com network real, o cálculo é simples: ganha mais em qualquer outra vaga.
+        Para quem topa esse valor, falta a base relacional que o modelo exigia.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 05 · FATORES ESTRUTURAIS ===== -->
+<section>
+  <div class="container">
+    <div class="section-num">05 · Os Cinco Fatores</div>
+    <h2 class="section-title">Por que o modelo<br>não escalou.</h2>
+    <p class="section-deck">
+      Não foi um problema isolado. Foram <strong>cinco fatores estruturais combinados</strong> —
+      cada um deles, sozinho, seria contornável; juntos, fizeram o modelo inviável para o público
+      regional disponível.
+    </p>
+
+    <div class="factor">
+      <div class="factor-num">01</div>
+      <div>
+        <h3>Localização + presencialidade obrigatória</h3>
+        <p>
+          A operação está sediada em <strong>Alphaville (Barueri)</strong>, com exigência de
+          presencialidade integral. Isso restringe drasticamente o pool de candidatos viáveis:
+          quem mora longe precisa absorver custo de deslocamento ou mudança, o que entra direto
+          no cálculo de "vale a pena pelo fixo de R$ 2.500?".
+        </p>
+        <p>
+          Para uma operação de <strong>volume agressivo (20 closers de uma vez)</strong>,
+          a região não tem densidade de candidatos qualificados disponíveis.
+        </p>
+      </div>
+    </div>
+
+    <div class="factor">
+      <div class="factor-num">02</div>
+      <div>
+        <h3>R$ 2.500 fixo por apenas 2 meses</h3>
+        <p>
+          O fixo de <strong>R$ 2.500 está 22,5% abaixo da média regional</strong> (R$ 3.228) e
+          a janela curta de 2 meses agrava a insegurança. A pergunta que travou os candidatos foi:
+          <em>"e depois desses 2 meses, se eu não vender, o que acontece?"</em>
+        </p>
+        <p>
+          O modelo presumia que, em 60 dias, o vendedor já estaria gerando comissão suficiente.
+          Para isso ser possível, ele precisaria começar vendendo a partir do dia 1 — o que esbarra
+          no fator 03 a seguir.
+        </p>
+        <div class="data-strip">
+          <div><div class="ds-k">Fixo CAPTO</div><div class="ds-v">R$ 2.500</div></div>
+          <div><div class="ds-k">Média região</div><div class="ds-v">R$ 3.228</div></div>
+          <div><div class="ds-k">Gap</div><div class="ds-v">−22,5%</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="factor">
+      <div class="factor-num">03</div>
+      <div>
+        <h3>Venda na base própria sem brand awareness</h3>
+        <p>
+          O modelo exigia que o vendedor <strong>operasse com sua rede pessoal</strong> desde o início —
+          sem leads, sem inbound, sem suporte de mídia. Esse modelo funciona para a Ademicon porque ela
+          investe <strong>mais de R$ 120 milhões/ano em mídia</strong> (TV aberta, grandes eventos, futebol):
+          quando o vendedor liga e fala "Ademicon", o cliente já tem o nome na cabeça.
+        </p>
+        <p>
+          A <strong>CAPTO ainda não tem esse reconhecimento de marca.</strong>
+          O vendedor da CAPTO começa do absoluto zero: sem leads, sem marca conhecida e com um
+          produto novo para explicar. Essa foi a <strong>principal objeção registrada no processo</strong>
+          e a causa direta das 2 desistências pós-início.
+        </p>
+      </div>
+    </div>
+
+    <div class="factor">
+      <div class="factor-num">04</div>
+      <div>
+        <h3>Contradição estrutural do perfil-alvo</h3>
+        <p>
+          A combinação <strong>"fixo de R$ 2.500" + "vende na rede pessoal"</strong> cria uma
+          contradição matemática no perfil:
+        </p>
+        <p>
+          → Quem aceita R$ 2.500 fixo é tipicamente <strong>júnior, em transição, com network limitado</strong> —
+          ou seja, justamente quem não tem base própria robusta para vender.<br>
+          → Quem tem rede pessoal forte <strong>já ganha R$ 5k+ em qualquer lugar</strong> e não troca
+          isso por R$ 2.500 fixo de garantia curta.
+        </p>
+        <p>
+          O perfil que o modelo exigia <strong>não existe estatisticamente</strong> no pool de candidatos
+          de uma região como Alphaville. O único contratado ativo é exatamente a exceção que confirma a
+          regra: jovem, sem família, chegou por indicação — não pelo funil.
+        </p>
+      </div>
+    </div>
+
+    <div class="factor">
+      <div class="factor-num">05</div>
+      <div>
+        <h3>Burocracia do contrato PJ</h3>
+        <p>
+          Mais de <strong>10 candidatos interessados</strong> não conseguiram entrar por barreiras
+          de CNPJ: travado, com restrição, com pendências, ou tempo de regularização inviável.
+          Outros chegaram com PJ ativo mas esfriaram diante da burocracia jurídica geral do contrato.
+        </p>
+        <p>
+          O comparativo com a operação Ademicon é revelador: lá existe
+          <strong>flexibilidade de período sem contrato + subsídio da contabilidade</strong> pelo time
+          interno, o que mantém o vendedor ativo enquanto a parte jurídica se resolve. Na CAPTO, a
+          ausência desse colchão derrubou candidatos qualificados na última etapa.
+        </p>
+        <div class="data-strip">
+          <div><div class="ds-k">Conversão CNPJ</div><div class="ds-v">44,44%</div></div>
+          <div><div class="ds-k">Travados por burocracia</div><div class="ds-v">10+ candidatos</div></div>
+          <div><div class="ds-k">Pior etapa do funil</div><div class="ds-v">Análise CNPJ</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 06 · PATRIMÔNIO ===== -->
+<section>
+  <div class="container">
+    <div class="section-num">06 · O Que Fica de Patrimônio</div>
+    <h2 class="section-title">Validação real<br>do produto.</h2>
+    <p class="section-deck">
+      O processo seletivo não escalou, mas <strong>não foi um período perdido</strong>.
+      O que ficou de pé é a base sobre a qual o modelo enxuto será construído.
+      A maior validação dos 13 dias foi do produto, não do funil.
+    </p>
+
+    <div class="heritage">
+      <div class="heritage-card">
+        <h4>Produto CAPTO validado</h4>
+        <p>
+          A metodologia de divulgação está afiada. A live do Mago, a live do Cariani,
+          o material de apresentação — tudo isso passou pelo escrutínio do público e ficou de pé.
+          <strong>Não mexer no produto agora.</strong> Ele está pronto.
+        </p>
+      </div>
+      <div class="heritage-card">
+        <h4>Vitor Sanson como gestor</h4>
+        <p>
+          A maior validação de campo do período. <strong>Vitor é um ótimo gestor</strong>:
+          tocou o operacional dos 4 ciclos, manteve o time interno produtivo, conduziu as
+          dinâmicas presenciais. Segue como diretor comercial da operação CAPTO.
+        </p>
+      </div>
+      <div class="heritage-card">
+        <h4>Materiais e playbook</h4>
+        <p>
+          LP, VSL, criativos, simuladores, roteiros de objeções (17 catalogadas via Super MCI),
+          playbook de vendas e cronograma operacional estão prontos e <strong>servem ao próximo
+          time enxuto sem retrabalho.</strong>
+        </p>
+      </div>
+      <div class="heritage-card">
+        <h4>Aprendizado de canal</h4>
+        <p>
+          Indeed e LinkedIn validados como canais primários (28% de conversão vs 0,36% do tráfego pago).
+          <strong>R$ 500 já investidos em LinkedIn</strong> sem consumo — saldo disponível para
+          a próxima leva de captação.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 07 · RECOMENDAÇÃO ===== -->
+<section>
+  <div class="container">
+    <div class="section-num">07 · Recomendação</div>
+    <h2 class="section-title">O modelo enxuto.</h2>
+    <p class="section-deck">
+      A leitura do diagnóstico aponta para um <strong>time menor, mais bem remunerado e
+      com leads fornecidos pela casa</strong>. O modelo de escala original não está descartado —
+      ele <strong>continua viável</strong>, mas exigiria mais orçamento, mais tempo e,
+      possivelmente, outra localização ou um <strong>formato de licenciamento</strong>.
+      Para o momento atual da Capital, o caminho recomendado é o enxuto: menos volume, mais qualidade,
+      sem dependência de tráfego pago e sem exigir base própria sem brand awareness.
+    </p>
+
+    <div class="reco-hero">
+      <div class="kicker">Proposta de Continuidade</div>
+      <h3>10 vendedores.<br>Lead da casa.<br><span class="orange">R$ 7,44M/mês de VGV.</span></h3>
+      <p class="deck">
+        <strong>2 vendedores atuais + 8 novas contratações</strong>, com mínimo garantido de
+        <strong>R$ 3.600/mês</strong> e <strong>inserção de leads</strong> pela própria Capital —
+        usando a base interna que ainda não comprou, tráfego direcionado, eventos e parcerias.
+        O crivo de exigência pode ser mantido (paga mais, exige mais), e o investimento em tráfego pago
+        deixa de ser necessário.
+      </p>
+    </div>
+
+    <div class="reco-math">
+      <h4>Matemática do modelo</h4>
+      <div class="math-row">
+        <div class="formula"><strong>10 vendedores</strong></div>
+        <div class="formula">Tamanho do time enxuto</div>
+        <div class="result">10</div>
+      </div>
+      <div class="math-row">
+        <div class="formula"><strong>40 m²</strong> / vendedor / mês</div>
+        <div class="formula">Meta individual de cotas</div>
+        <div class="result">400 m²</div>
+      </div>
+      <div class="math-row">
+        <div class="formula">× <strong>R$ 18.600</strong> por cota</div>
+        <div class="formula">Ticket CAPTO</div>
+        <div class="result">R$ 18.600</div>
+      </div>
+      <div class="math-row total">
+        <div class="formula">VGV mensal do time enxuto</div>
+        <div class="formula"></div>
+        <div class="result">R$ 7,44M</div>
+      </div>
+    </div>
+
+    <div class="reco-pillars">
+      <div class="pillar">
+        <div class="icon">01 · REMUNERAÇÃO</div>
+        <h5>R$ 3.600 mínimo</h5>
+        <p>
+          Acima da média regional (R$ 3.228). Atrai perfil mais maduro e remove a objeção principal
+          do processo anterior. Permite manter exigência alta na seleção.
+        </p>
+      </div>
+      <div class="pillar">
+        <div class="icon">02 · LEAD</div>
+        <h5>Base interna da Capital</h5>
+        <p>
+          Leads da base que ainda não comprou Capital Concreto, tráfego direcionado da casa,
+          eventos e parcerias. Vendedor não opera no zero — opera sobre lista qualificada.
+        </p>
+      </div>
+      <div class="pillar">
+        <div class="icon">03 · CAPTAÇÃO</div>
+        <h5>Indeed + LinkedIn + Indicação</h5>
+        <p>
+          Eliminação do tráfego pago para recrutamento. Saldo de R$ 500 já investido em LinkedIn
+          fica disponível. Volume menor, sem necessidade de blitz de captação.
+        </p>
+      </div>
+    </div>
+
+    <div class="channel-verdict" style="margin-top:32px">
+      <strong>Sugestão complementar:</strong>
+      replicar o que já funciona na Ademicon — <strong>flexibilizar a burocracia PJ</strong>
+      (período de carência sem contrato) e <strong>subsidiar contabilidade</strong> nos primeiros meses.
+      O gargalo da Análise CNPJ (44,44%) some, e a Capital absorve um custo marginal em troca de
+      conversão substancialmente maior.
+    </div>
+  </div>
+</section>
+
+<!-- ===== 08 · INVESTIMENTO ===== -->
+<section>
+  <div class="container">
+    <div class="section-num">08 · Custo de Aprendizagem</div>
+    <h2 class="section-title">R$ 9.490<br>de aprendizado.</h2>
+    <p class="section-deck">
+      O investimento efetivo do período foi <strong>baixo em valor absoluto e alto em insight gerado</strong>.
+      Considerando que o único contratado ativo veio por indicação interna — não dos canais pagos —
+      o gasto se enquadra como <strong>custo de aprendizagem</strong>, e não como prejuízo operacional.
+    </p>
+
+    <div class="market-grid" style="grid-template-columns:1.2fr 1fr">
+      <div class="market-card">
+        <h4>Investimento realizado</h4>
+        <div class="market-row"><div class="k">Tráfego pago (Meta)</div><div class="v">R$ 8.000</div></div>
+        <div class="market-row"><div class="k">Indeed</div><div class="v">R$ 1.490</div></div>
+        <div class="market-row"><div class="k">LinkedIn (saldo não consumido)</div><div class="v" style="color:#EF4F00">R$ 500 ↗</div></div>
+        <div class="market-row" style="border-top:2px solid #EF4F00;margin-top:8px;padding-top:16px"><div class="k" style="color:#fff;font-weight:600">Total efetivo</div><div class="v" style="font-size:22px;color:#EF4F00">R$ 9.490</div></div>
+      </div>
+
+      <div class="market-card" style="background:rgba(239,79,0,.06);border-color:rgba(239,79,0,.3)">
+        <h4 style="color:#EF4F00">Enquadramento</h4>
+        <p style="color:#D8D8D8;font-size:14px;line-height:1.7;margin-top:8px">
+          O único contratado ativo veio por <strong style="color:#fff">indicação interna</strong> —
+          não foi gerado pelos R$ 9.490 investidos em canais pagos.
+        </p>
+        <p style="color:#D8D8D8;font-size:14px;line-height:1.7;margin-top:12px">
+          Os <strong style="color:#fff">R$ 500 do LinkedIn</strong> não foram consumidos e ficam
+          como crédito disponível para a próxima leva de recrutamento do time enxuto.
+        </p>
+        <p style="color:#D8D8D8;font-size:14px;line-height:1.7;margin-top:12px">
+          O valor total deve ser lido como <strong style="color:#EF4F00">custo de aprendizagem</strong>:
+          comprou diagnóstico estrutural, validação de produto e direção clara para o pivot.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CLOSING ===== -->
+<section class="closing">
+  <div class="container">
+    <div class="marker">Encerramento</div>
+    <p class="statement">
+      O produto está validado. O time interno está afiado. Para o momento atual, o caminho recomendado
+      é o <em>modelo enxuto</em> — o modelo de escala segue viável para um cenário futuro com mais
+      orçamento, mais tempo e outra localização ou formato. A partir daqui, o projeto é tocado pelo Vitor.
+    </p>
+    <div class="signoff">
+      <div>
+        <div class="k">Documento</div>
+        <div class="v">Relatório Executivo · Processo Seletivo CAPTO</div>
+      </div>
+      <div>
+        <div class="k">Período Analisado</div>
+        <div class="v">14 a 26 de maio de 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>Capital Concreto · CAPTO · Relatório Executivo · 26 / 05 / 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>
